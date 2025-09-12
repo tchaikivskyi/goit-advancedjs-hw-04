@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/goit-advancedjs-hw-04/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixabay search gallery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="module" crossorigin src="/goit-advancedjs-hw-04/index.js"></script>
+    <link rel="modulepreload" crossorigin href="/goit-advancedjs-hw-04/assets/vendor-BmSfSYqi.js">
+    <link rel="stylesheet" crossorigin href="/goit-advancedjs-hw-04/assets/vendor-CWKLx11g.css">
+    <link rel="stylesheet" crossorigin href="/goit-advancedjs-hw-04/assets/index-CUl9lydw.css">
+  </head>
+  <body>
+    <main>
+      <!-- Loads the specified .html file -->
+      <div class="container">
+        <form class="form search-box">
+          <input type="text" name="search" placeholder="Search images..." />
+          <button type="submit">Search</button>
+        </form>
+
+        <ul class="gallery"></ul>
+
+        <div class="block-loader-more">
+          <button class="btn-loader-more">Load more</button>
+          <span class="text-loader-more">
+            We're sorry, but you've reached the end of search results.
+          </span>
+        </div>
+
+        <span class="loader"></span>
+      </div>
+    </main>
+  </body>
+</html>
