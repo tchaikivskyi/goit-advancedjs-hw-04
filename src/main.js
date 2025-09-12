@@ -20,6 +20,7 @@ const onSearchFormSubmit = async event => {
   event.preventDefault();
   const searchedQuery = event.target.elements.search.value.trim();
 
+  
   if (!searchedQuery) {
     infoTost('Input please any word!');
     return;
