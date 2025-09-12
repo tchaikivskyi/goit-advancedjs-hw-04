@@ -16,20 +16,6 @@
   font-family: 'Montserrat', sans-serif;
 }
 
-.search-box button {
-  font-size: 16px;
-  line-height: 150%;
-  font-weight: 500;
-  padding: 8px 16px;
-  border: none;
-  background: #4e75ff;
-  color: #fff;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-left: 5px;
-  font-family: 'Montserrat', sans-serif;
-}
-
 /* Gallery */
 .gallery {
   display: flex;
@@ -80,6 +66,26 @@
   display: block;
   font-weight: bold;
   font-weight: 600;
+}
+
+/* Loader more block    */
+.block-loader-more {
+  text-align: center;
+  margin-bottom: 30px;
+  display: none;
+}
+
+.block-loader-more.show {
+  display: block;
+}
+
+.text-loader-more {
+  font-size: 20px;
+  color: rgb(170, 51, 51);
+}
+
+.block-loader-more .hidden {
+  display: none;
 }
 
 /* Loader */

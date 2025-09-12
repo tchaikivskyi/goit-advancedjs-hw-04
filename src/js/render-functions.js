@@ -19,7 +19,7 @@ export const clearGallery = () => {
   refs.gallery.innerHTML = '';
 };
 
-export const renderGallery = hits => {
+export const renderGallery = (hits, { append = false } = {}) => {
   const markup = hits
     .map(
       ({
@@ -46,6 +46,11 @@ export const renderGallery = hits => {
     )
     .join('');
 
-  refs.gallery.innerHTML = markup;
+  if (append) {
+    refs.gallery.insertAdjacentHTML('beforeend', markup);
+  } else {
+    refs.gallery.innerHTML = markup;
+  }
+
   lightbox.refresh();
 };

@@ -5,7 +5,16 @@ import { errorTost, infoTost } from './js/tost';
 const refs = {
   form: document.querySelector('.form'),
   loader: document.querySelector('.loader'),
+  gallery: document.querySelector('.gallery'),
+  blockLoaderMore: document.querySelector('.block-loader-more'),
+  btnLoadMore: document.querySelector('.btn-loader-more'),
+  textLoaderMore: document.querySelector('.text-loader-more'),
 };
+
+let page = 1;
+let currentQuery = '';
+let totalHits = 0;
+const PER_PAGE = 15;
 
 const onSearchFormSubmit = async event => {
   event.preventDefault();
@@ -16,11 +25,23 @@ const onSearchFormSubmit = async event => {
     return;
   }
 
+  if (searchedQuery !== currentQuery) {
+    currentQuery = searchedQuery;
+    page = 1;
+    clearGallery();
+    refs.textLoaderMore.classList.add('hidden');
+  }
+
+  await fetchAndRender(currentQuery);
+};
+
+const fetchAndRender = async q => {
   refs.loader.classList.add('active');
-  clearGallery();
+  refs.blockLoaderMore.classList.remove('show');
 
   try {
-    const data = await fetchPhotosByQuery(searchedQuery);
+    const data = await fetchPhotosByQuery(q, page, PER_PAGE);
+    totalHits = data.totalHits;
 
     if (data.totalHits === 0) {
       errorTost(
@@ -29,7 +50,23 @@ const onSearchFormSubmit = async event => {
       return;
     }
 
-    renderGallery(data.hits);
+    renderGallery(data.hits, { append: page > 1 });
+
+    const totalPages = Math.ceil(totalHits / PER_PAGE);
+
+    if (page < totalPages) {
+      refs.blockLoaderMore.classList.add('show');
+      refs.btnLoadMore.style.display = 'inline-block';
+      refs.textLoaderMore.classList.add('hidden');
+    } else {
+      refs.blockLoaderMore.classList.add('show');
+      refs.btnLoadMore.style.display = 'none';
+      refs.textLoaderMore.classList.remove('hidden');
+    }
+
+    if (page > 1) {
+      smoothScroll();
+    }
   } catch (err) {
     errorTost('Error fetching photos. Try again!');
   } finally {
@@ -37,4 +74,21 @@ const onSearchFormSubmit = async event => {
   }
 };
 
+const onLoadMoreClick = async () => {
+  page += 1;
+  await fetchAndRender(currentQuery);
+};
+
+function smoothScroll() {
+  const firstCard = refs.gallery.firstElementChild;
+  if (!firstCard) return;
+  const cardHeight = firstCard.getBoundingClientRect().height;
+
+  window.scrollBy({
+    top: cardHeight * 2,
+    behavior: 'smooth',
+  });
+}
+
 refs.form.addEventListener('submit', onSearchFormSubmit);
+refs.btnLoadMore.addEventListener('click', onLoadMoreClick);

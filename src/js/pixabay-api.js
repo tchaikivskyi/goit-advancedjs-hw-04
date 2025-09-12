@@ -1,10 +1,11 @@
 import axios from 'axios';
 
-export const fetchPhotosByQuery = async searchedQuery => {
+export const fetchPhotosByQuery = async (searchedQuery, page = 1, per_page = 15) => {
   const requestParams = {
     key: import.meta.env.VITE_PIXABAY_API,
     image_type: 'photo',
-    per_page: 40,
+    per_page,
+    page,
     safesearch: true,
     orientation: 'horizontal',
     q: searchedQuery,

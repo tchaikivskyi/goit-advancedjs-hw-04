@@ -28,3 +28,17 @@ main {
 main:has(.back-link) {
   text-align: center;
 }
+
+button {
+  font-size: 16px;
+  line-height: 150%;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: none;
+  background: #4e75ff;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 5px;
+  font-family: 'Montserrat', sans-serif;
+}
